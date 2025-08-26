@@ -29,7 +29,7 @@ public class TicketController {
     }
 
     @GetMapping("/all")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPPORT')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPPORT_AGENT')")
     public ResponseEntity<List<Ticket>> getAllTickets() {
         return ResponseEntity.ok(ticketService.getAllTickets());
     }
@@ -40,13 +40,13 @@ public class TicketController {
     }
 
     @PutMapping("/{id}/status")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPPORT')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPPORT_AGENT')")
     public ResponseEntity<Ticket> updateStatus(@PathVariable Long id, @RequestBody String status) {
         return ResponseEntity.ok(ticketService.updateTicketStatus(id, status));
     }
 
     @PutMapping("/{id}/assign")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPPORT')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPPORT_AGENT')")
     public ResponseEntity<Ticket> assignTicket(@PathVariable Long id, @RequestBody Long assigneeId) {
         return ResponseEntity.ok(ticketService.assignTicket(id, assigneeId));
     }

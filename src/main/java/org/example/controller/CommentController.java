@@ -18,11 +18,8 @@ public class CommentController {
     private CommentService commentService;
 
     @PostMapping
-    public ResponseEntity<Comment> addComment(
-            @PathVariable Long ticketId,
-            @RequestBody String content,
-            Authentication authentication) {
-        return ResponseEntity.ok(commentService.addComment(ticketId, content, authentication.getName()));
+    public ResponseEntity<Comment> addComment(@PathVariable Long ticketId, @RequestBody Comment comment, Authentication authentication) {
+        return ResponseEntity.ok(commentService.addComment(ticketId, comment, authentication.getName()));
     }
 
     @GetMapping
