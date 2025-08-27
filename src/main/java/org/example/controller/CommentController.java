@@ -18,11 +18,13 @@ public class CommentController {
     private CommentService commentService;
 
     @PostMapping
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('SUPPORT_AGENT')")
     public ResponseEntity<Comment> addComment(@PathVariable Long ticketId, @RequestBody Comment comment, Authentication authentication) {
-        return ResponseEntity.ok(commentService.addComment(ticketId, comment, authentication.getName()));
+        return ResponseEntity.ok(commentService.addCommentToTicket(ticketId, authentication.getName(), comment.getContent()));
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('SUPPORT_AGENT')")
     public ResponseEntity<List<Comment>> getComments(@PathVariable Long ticketId) {
         return ResponseEntity.ok(commentService.getCommentsByTicketId(ticketId));
     }

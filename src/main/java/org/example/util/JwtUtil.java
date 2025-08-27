@@ -39,6 +39,8 @@ public class JwtUtil {
 
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
+        // Add roles to claims
+        userDetails.getAuthorities().forEach(authority -> claims.put("role", authority.getAuthority().replace("ROLE_", "")));
         return createToken(claims, userDetails.getUsername());
     }
 

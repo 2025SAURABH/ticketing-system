@@ -11,5 +11,8 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     List<Ticket> findByOwnerId(Long ownerId);
     List<Ticket> findByAssigneeId(Long assigneeId);
     List<Ticket> findByStatus(String status);
+    List<Ticket> findBySubjectContainingIgnoreCaseOrDescriptionContainingIgnoreCase(String subject, String description);
+    List<Ticket> findByStatusAndAssigneeId(String status, Long assigneeId);
+    List<Ticket> findByPriority(String priority);
 }
 
